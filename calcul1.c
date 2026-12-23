@@ -18,6 +18,12 @@ void print_calculator(const char display[])
     printf("|_____________________|\n");
 }
 
+int addition(int a, int b);
+int soustraction(int a, int b);
+int multiplication(int a, int b);
+int division(int a, int b);
+int appliqueop(char op, int a, int b);
+
 int main(void)
 {
     int a;
@@ -38,10 +44,16 @@ int main(void)
     scanf("%d",& b);
     sprintf(display, "%d %c %d", a, operator, b);
     print_calculator(display);
+    if (operator == '/' && b == 0) {
+        sprintf(display, "Error: Division by zero");
+        print_calculator(display);
+    } else {
+        sprintf(display, "%d %c %d = %d", a, operator, b, appliqueop(operator, a, b));
+        print_calculator(display);
+    }
+    
 
-
-    printf("donner de quoi on calculate?",e);
-    scanf("%c",&e);
+    
 
     return 0;
 }
@@ -49,7 +61,7 @@ int appliqueop(char op,int a,int b){
     if(op=='+'){
         return addition(a,b);
     }
-    if(op=='*'){
+    if(op=='*' || op=='x'){
         return multiplication(a,b);
     }
     if(op=='/'){
@@ -58,6 +70,7 @@ int appliqueop(char op,int a,int b){
     if(op=='-'){
         return soustraction(a,b);
     }
+    return 0;
 }
 
 
