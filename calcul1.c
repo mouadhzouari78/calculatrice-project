@@ -39,9 +39,26 @@ int main(void)
     sprintf(display, "%d %c %d", a, operator, b);
     print_calculator(display);
 
+
+    printf("donner de quoi on calculate?",e);
+    scanf("%c",&e);
+
     return 0;
 }
-
+int appliqueop(char op,int a,int b){
+    if(op=='+'){
+        return addition(a,b);
+    }
+    if(op=='*'){
+        return multiplication(a,b);
+    }
+    if(op=='/'){
+        return division(a,b);
+    }
+    if(op=='-'){
+        return soustraction(a,b);
+    }
+}
 
 
 
