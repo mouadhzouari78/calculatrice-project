@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+void print_calculator(const char display[])
+{
+    printf(" _____________________\n");
+    printf("|  _________________  |\n");
+    printf("| | %s               | |\n", display);
+    printf("| |_________________| |\n");
+    printf("|  ___ ___ ___   ___  |\n");
+    printf("| | 7 | 8 | 9 | | + | |\n");
+    printf("| |___|___|___| |___| |\n");
+    printf("| | 4 | 5 | 6 | | - | |\n");
+    printf("| |___|___|___| |___| |\n");
+    printf("| | 1 | 2 | 3 | | x | |\n");
+    printf("| |___|___|___| |___| |\n");
+    printf("| | . | 0 | = | | / | |\n");
+    printf("| |___|___|___| |___| |\n");
+    printf("|_____________________|\n");
+}
+
+int main(void)
+{
+    int a;
+    char operator;
+    int b;
+    char display[50] = "0";
+
+    print_calculator(display);
+    printf("Enter a number: ");
+    scanf("%d",& a);
+    sprintf(display, "%d", a);
+    print_calculator(display);
+    printf("enter operator: ");
+    scanf(" %c", &operator);
+    sprintf(display, "%d %c", a, operator);
+    print_calculator(display);
+    printf("Enter second number: ");
+    scanf("%d",& b);
+    sprintf(display, "%d %c %d", a, operator, b);
+    print_calculator(display);
+
+    return 0;
+}
