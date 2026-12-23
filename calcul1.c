@@ -52,9 +52,10 @@ int main(void)
         print_calculator(display);
     }
     
-
+    char ch;
+    printf("donner equation sans parenthese",ch);
+    scanf("%c",&ch);
     
-
     return 0;
 }
 int appliqueop(char op,int a,int b){
